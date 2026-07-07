@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/*
+  Paleta "amanhecer na ordenha" — validada (contraste + CVD) sobre o creme:
+  leite (fundo), nata (cartões), pasto (verde estrutural), capim (verde de dados),
+  amanhecer (âmbar de acento), madrugada (azul), terra (apoio), tinta (texto).
+*/
+@theme {
+  --color-leite: #faf5ea;
+  --color-nata: #fffdf6;
+  --color-palha: #efe6d2;
+  --color-feno: #e3d7bc;
+  --color-pasto: #1e4d36;
+  --color-capim: #2e8b57;
+  --color-amanhecer: #b06a1c;
+  --color-madrugada: #2d6ba6;
+  --color-terra: #7a5c43;
+  --color-tinta: #26302b;
+  --color-erro: #b3402a;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-corpo: "Nunito Sans", system-ui, sans-serif;
+
+  --shadow-cartao: 0 1px 2px rgba(38, 48, 43, 0.05), 0 4px 12px rgba(38, 48, 43, 0.06);
+  --shadow-cartao-alto: 0 2px 4px rgba(38, 48, 43, 0.07), 0 10px 28px rgba(38, 48, 43, 0.12);
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-leite);
+  color: var(--color-tinta);
+  font-family: var(--font-corpo);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Foco visível no teclado, em toda a interface */
+:focus-visible {
+  outline: 3px solid var(--color-madrugada);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Números tabulares para colunas e listas */
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Animações ---------- */
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-surgir {
+  animation: surgir 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Ondas do tanque de leite */
+@keyframes ondular {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-64px);
+  }
+}
+
+.onda-1 {
+  animation: ondular 3.4s linear infinite;
+}
+
+.onda-2 {
+  animation: ondular 5.2s linear infinite reverse;
+  opacity: 0.45;
+}
+
+/* Check de sucesso desenhado */
+@keyframes desenhar-traco {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.check-circulo {
+  stroke-dasharray: 214;
+  stroke-dashoffset: 214;
+  animation: desenhar-traco 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.check-traco {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: desenhar-traco 0.35s 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Micro-confete da celebração */
+@keyframes confete {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--cx), var(--cy)) scale(1) rotate(160deg);
+  }
+}
+
+.confete {
+  animation: confete 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.4, 1) both;
+}
+
+/* Skeleton loader */
+@keyframes brilho-skeleton {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #efe6d2 25%, #f7efdf 50%, #efe6d2 75%);
+  background-size: 200% 100%;
+  animation: brilho-skeleton 1.4s linear infinite;
+  border-radius: 12px;
+}
+
+/* Transição de tela (fade + leve subida) */
+@keyframes trocar-tela {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tela {
+  animation: trocar-tela 0.3s ease-out both;
+}
+
+/* Seta de variação */
+@keyframes subir-seta {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-seta {
+  animation: subir-seta 0.5s 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Barra de progresso da meta */
+.barra-meta {
+  transition: width 1.1s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+/* Nível do leite no tanque */
+.nivel-leite {
+  transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .anim-surgir,
+  .anim-seta,
+  .tela,
+  .onda-1,
+  .onda-2,
+  .confete,
+  .skeleton {
+    animation: none !important;
+  }
+
+  .anim-surgir,
+  .anim-seta,
+  .tela {
+    opacity: 1;
+    transform: none;
+  }
+
+  .check-circulo,
+  .check-traco {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+
+  .barra-meta,
+  .nivel-leite {
+    transition: none;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
